@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "repository": "jumpstartscaling/rando1121212",
+  "repository_id": 1113364858,
+  "revision": "df14ce4d7703291cf21722a48b005410021d2a4b",
+  "scope": "Pinned repository source and inventory",
+  "owner": null,
+  "authority_state": "none",
+  "deployment_verified": false,
+  "atlas": [
+    {
+      "id": "asset",
+      "kind": "subsystem",
+      "name": "Assets and data",
+      "purpose": "The ledger classifies 2 paths under assets and data at this revision.",
+      "owner": "Pending review",
+      "entry": "coverage.json",
+      "callers": "Caller identity unverified",
+      "dependencies": "Git tree metadata only",
+      "outputs": "Path inventory",
+      "trace": [
+        "e.tree",
+        "e.commit",
+        "e.inventory"
+      ],
+      "path_count": 2
+    }
+  ],
+  "evidence": [
+    {
+      "id": "e.tree",
+      "kind": "offline_proof",
+      "url": "https://github.com/jumpstartscaling/rando1121212/tree/df14ce4d7703291cf21722a48b005410021d2a4b",
+      "claim": "The checked tree contains 2 tracked paths."
+    },
+    {
+      "id": "e.commit",
+      "kind": "offline_proof",
+      "url": "https://github.com/jumpstartscaling/rando1121212/commit/df14ce4d7703291cf21722a48b005410021d2a4b",
+      "claim": "The pinned commit names tree 9e91067fff5595d4f2da771359f57b268d3a3963."
+    },
+    {
+      "id": "e.inventory",
+      "kind": "offline_proof",
+      "url": "https://github.com/jumpstartscaling/rando1121212/tree/df14ce4d7703291cf21722a48b005410021d2a4b",
+      "claim": "The coverage ledger groups all 2 tracked paths by subsystem at this revision."
+    }
+  ],
+  "relations": [],
+  "findings": [
+    {
+      "id": "gap.1",
+      "subject": "asset",
+      "evidence": [
+        "e.tree",
+        "e.commit"
+      ],
+      "claim": "A ZIP and package lock are tracked. Confirm the upstream extension sources and version before attempting code retrieval."
+    }
+  ],
+  "boundaries": [],
+  "lineage": [],
+  "source_review": {
+    "repository_id": 1113364858,
+    "repository": "jumpstartscaling/rando1121212",
+    "revision": "df14ce4d7703291cf21722a48b005410021d2a4b",
+    "tree": "9e91067fff5595d4f2da771359f57b268d3a3963",
+    "source": "https://github.com/jumpstartscaling/rando1121212/tree/df14ce4d7703291cf21722a48b005410021d2a4b",
+    "tracked_paths": 2,
+    "operations": [],
+    "skills": [
+      "Repository identification",
+      "Git tree reconciliation",
+      "Dossier verification"
+    ],
+    "tools": [
+      "Git",
+      "GitHub",
+      "Python 3"
+    ],
+    "commands": [
+      {
+        "purpose": "Confirm the reviewed tree",
+        "command": "git rev-parse df14ce4d7703291cf21722a48b005410021d2a4b^{tree}"
+      },
+      {
+        "purpose": "Count tracked entries",
+        "command": "git ls-tree -r -z --name-only df14ce4d7703291cf21722a48b005410021d2a4b | python3 -c \"import sys; print(sys.stdin.buffer.read().count(bytes([0])))\""
+      },
+      {
+        "purpose": "Check the dossier JSON",
+        "command": "python3 -m json.tool docs/dossier/atlas.json >/dev/null && python3 -m json.tool docs/dossier/coverage.json >/dev/null"
+      }
+    ],
+    "usage": "inventory only",
+    "deployment_verified": false
+  }
+}
